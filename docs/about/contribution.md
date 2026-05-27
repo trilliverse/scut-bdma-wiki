@@ -30,6 +30,17 @@ uv run mkdocs build --strict
 !!! tip "关于启动时的 MkDocs 2.0 横幅"
     mkdocs-material 9.6+ 会在启动时打印一段红色的 MkDocs 2.0 社区议题广告。`run.sh` 和 CI 都已通过 `NO_MKDOCS_2_WARNING=true` 关闭它。如果直接运行 `uv run mkdocs build --strict` 看到横幅，无视即可，或在当前 shell 执行 `export NO_MKDOCS_2_WARNING=true`。
 
+!!! tip "本地默认不抓 GitHub 贡献者列表"
+    `git-committers` 插件默认在本地 **关闭**（`enabled: !ENV [ENABLE_GIT_COMMITTERS, false]`），所以本地 `./run.sh` 和 `mkdocs build` 不会调 GitHub API、不会触发 advisory warning。**贡献者那一行只在线上站点显示**，CI 中 `ENABLE_GIT_COMMITTERS=true` + `secrets.GITHUB_TOKEN` 已自动配好。
+
+    若你本地想看贡献者效果（需要 GitHub PAT，赋 `public_repo` scope 即可）：
+
+    ```bash
+    export ENABLE_GIT_COMMITTERS=true
+    export MKDOCS_GIT_COMMITTERS_APIKEY=ghp_xxx...
+    uv run mkdocs build --strict   # 或 ./run.sh 看实时预览
+    ```
+
 ## 写作约定
 
 - **每门课一个目录**，目录名用小写 + 短横线（如 `game-theory`、`data-mining`）。

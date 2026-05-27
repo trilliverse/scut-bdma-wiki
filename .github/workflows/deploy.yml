@@ -10,9 +10,13 @@ permissions:
   pages: write
   id-token: write
 
-# 关掉 mkdocs-material 启动横幅（与功能无关，仅社区议题广告）
 env:
+  # 关掉 mkdocs-material 启动横幅
   NO_MKDOCS_2_WARNING: "true"
+  # 让 git-committers 插件在 CI 中开启（本地默认关闭，见 mkdocs.yml）
+  ENABLE_GIT_COMMITTERS: "true"
+  # 用 Actions 自动注入的 GITHUB_TOKEN 喂给插件，避免 advisory warning，并把匿名 60/h 限额提升到 1000/h
+  MKDOCS_GIT_COMMITTERS_APIKEY: ${{ secrets.GITHUB_TOKEN }}
 
 # Pages 官方推荐的并发模型：允许新 build 取代排队中的 build,
 # 但不打断正在进行的 deployment

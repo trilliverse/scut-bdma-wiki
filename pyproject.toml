@@ -7,4 +7,5 @@ dependencies = [
     "mkdocs-material",
     "mkdocs-git-revision-date-localized-plugin",
     "pymdown-extensions",
+    "mkdocs-git-committers-plugin-2>=2.5.0",
 ]

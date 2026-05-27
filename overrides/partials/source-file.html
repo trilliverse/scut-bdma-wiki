@@ -1,0 +1,61 @@
+{#-
+  自定义 source-file partial，借鉴 OI-wiki 的 page-copyright 块。
+  渲染顺序（每行一项，靠 extra.css 控制 block 布局）：
+    ① 本页面最近更新：日期，更新历史链接
+    ② 发现错误？在 GitHub 上编辑此页 文字链接
+    ③ 本页面贡献者：列表（git-committers-plugin-2 提供 login + GitHub 主页 URL）
+    ④ 本页面以 CC BY-SA 4.0 协议发布
+  外层套 .md-source-file，extra.css 给它加红色左边框，视觉接近 OI-wiki blockquote 风格。
+-#}
+
+{%- set updated = none %}
+{%- if page.meta and page.meta.git_revision_date_localized %}
+  {%- set updated = page.meta.git_revision_date_localized %}
+{%- endif %}
+
+{%- set _repo = config.repo_url | trim('/') %}
+{%- set history_url = _repo ~ '/commits/main/docs/' ~ page.file.src_path %}
+
+<aside class="md-source-file">
+  {%- if updated %}
+    <span class="md-source-file__fact">
+      <span class="md-icon" title="本页面最近更新">
+        {% include ".icons/material/clock-edit-outline.svg" %}
+      </span>
+      本页面最近更新：{{ updated }}，<a href="{{ history_url }}" target="_blank" rel="noopener">更新历史</a>
+    </span>
+  {%- endif %}
+
+  {%- if page.edit_url %}
+    <span class="md-source-file__fact">
+      <span class="md-icon" title="在 GitHub 上编辑此页">
+        {% include ".icons/material/pencil.svg" %}
+      </span>
+      发现错误？想一起完善？<a href="{{ page.edit_url }}" target="_blank" rel="noopener">在 GitHub 上编辑此页</a>
+    </span>
+  {%- endif %}
+
+  {%- if committers %}
+    <span class="md-source-file__fact">
+      <span class="md-icon" title="本页面贡献者">
+        {% if committers | length == 1 %}
+          {% include ".icons/material/account.svg" %}
+        {% else %}
+          {% include ".icons/material/account-group.svg" %}
+        {% endif %}
+      </span>
+      本页面贡献者：
+      {%- for c in committers %}
+        <a href="{{ c.url }}" target="_blank" rel="noopener" title="{{ c.name or c.login }}">{{ c.login }}</a>
+        {%- if not loop.last %}, {% endif -%}
+      {%- endfor %}
+    </span>
+  {%- endif %}
+
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="许可证">
+      {% include ".icons/material/license.svg" %}
+    </span>
+    本页面以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 协议发布
+  </span>
+</aside>

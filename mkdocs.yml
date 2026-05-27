@@ -83,11 +83,19 @@ extra_javascript:
 plugins:
   - search
   - git-revision-date-localized:
-      type: datetime
+      # 日期格式与 OI-wiki 对齐：2026/1/7 08:56:54（月日不补零）
+      type: custom
+      custom_format: "%Y/%-m/%-d %H:%M:%S"
       timezone: Asia/Shanghai
       enable_creation_date: true
       fallback_to_build_date: true
       strict: false   # 文件初次创建尚未 commit 时只 warn 不报错；不阻塞 --strict 构建
+  - git-committers:
+      # 本地默认关闭：避免 advisory warning + 省 GitHub API 调用 + 让 mkdocs serve 启动更快
+      # CI 中通过 ENABLE_GIT_COMMITTERS=true 打开，配合 secrets.GITHUB_TOKEN，部署时正常抓贡献者
+      enabled: !ENV [ENABLE_GIT_COMMITTERS, false]
+      repository: trilliverse/scut-bdma-wiki
+      branch: main
 
 # 导航
 nav:
