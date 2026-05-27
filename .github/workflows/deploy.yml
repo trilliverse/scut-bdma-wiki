@@ -1,8 +1,8 @@
 name: Deploy Wiki
 
 on:
-  push:
-    branches: [main]
+  # 纯手动触发：push 到 main 不会自动部署。
+  # 部署方式：GitHub 仓库 → Actions → "Deploy Wiki" → "Run workflow"
   workflow_dispatch:
 
 permissions:

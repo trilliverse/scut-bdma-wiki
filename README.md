@@ -6,6 +6,8 @@
 
 线上地址：<https://trilliverse.github.io/scut-bdma-wiki/>
 
+> **部署需手动触发**：push 到 main 不会自动部署。准备发布时去仓库 → Actions → "Deploy Wiki" → 右上 "Run workflow"。
+
 ## 本地开发
 
 ```bash
