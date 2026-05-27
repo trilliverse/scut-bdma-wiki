@@ -90,6 +90,7 @@ plugins:
       enable_creation_date: true
       fallback_to_build_date: true
       strict: false   # 文件初次创建尚未 commit 时只 warn 不报错；不阻塞 --strict 构建
+      enable_git_follow: false  # 关掉 --follow，避免新建文件触发 "First revision older than last" 的伪 warning
   - git-committers:
       # 本地默认关闭：避免 advisory warning + 省 GitHub API 调用 + 让 mkdocs serve 启动更快
       # CI 中通过 ENABLE_GIT_COMMITTERS=true 打开，配合 secrets.GITHUB_TOKEN，部署时正常抓贡献者
@@ -98,6 +99,8 @@ plugins:
       branch: main
 
 # 导航
+# 每门课在板块下指向自己的占位 .md（"# 课程名 / 计划纳入"）
+# 实际开写时把对应 .md 替换为完整内容，或转为 <slug>/index.md + ch01.md... 章节结构
 nav:
   - 简介:
       - 首页: index.md
@@ -106,9 +109,40 @@ nav:
       - 贡献指南: about/contribution.md
   - 数学:
       - 板块总览: math/index.md
-  - 计算机:
+      - 微积分: math/calculus.md
+      - 线性代数与解析几何: math/linear-algebra.md
+      - 概率论与数理统计: math/probability-statistics.md
+      - 统计学: math/statistics.md
+  - 计算机科学:
       - 板块总览: cs/index.md
+      - 高级语言程序设计（C++）: cs/cpp.md
+      - 高级语言程序设计（Java）: cs/java.md
+      - Python数据分析: cs/python-data-analysis.md
+      - 数据结构: cs/data-structure.md
+      - 数据库原理与应用: cs/database.md
+      - 计算机网络: cs/computer-network.md
+  - 优化决策:
+      - 板块总览: opt/index.md
+      - 运筹学: opt/operations-research.md
+      - 最优化理论与应用: opt/optimization.md
+      - 数学建模与优化: opt/mathematical-modeling.md
+      - 博弈论基础: opt/game-theory.md
+  - 数据科学:
+      - 板块总览: ds/index.md
+      - 数据挖掘: ds/data-mining.md
+      - 机器学习: ds/machine-learning.md
+      - 深度学习: ds/deep-learning.md
+      - 强化学习: ds/reinforcement-learning.md
+      - 数据可视化分析: ds/data-visualization.md
   - 大数据:
       - 板块总览: bigdata/index.md
-  - 管理学:
-      - 板块总览: mgmt/index.md
+      - 大数据导论: bigdata/intro.md
+      - 大数据系统规划与设计: bigdata/systems.md
+      - 云计算技术与架构: bigdata/cloud-computing.md
+      - 数据治理: bigdata/data-governance.md
+  - 经管:
+      - 板块总览: econ/index.md
+      - 经济学原理: econ/economics.md
+      - 管理学原理: econ/management.md
+      - 供应链管理: econ/supply-chain.md
+      - 计量经济学: econ/econometrics.md

@@ -21,22 +21,24 @@ docs/
 ├── index.md              # 站点首页
 ├── about/                # 「简介」tab 的内容
 │   ├── about.md
-│   ├── courses.md        # 课程总览（全局视图）
+│   ├── courses.md        # 27 门课程全局视图
 │   └── contribution.md
 ├── math/                 # 「数学」tab
 │   ├── index.md          # 板块总览
 │   └── <course-slug>/    # 单门课程
 │       ├── index.md      # 课程总览（教材、大纲、复习路径）
 │       └── ch01.md ...   # 章节笔记
-├── cs/                   # 「计算机」tab — 同样结构
+├── cs/                   # 「计算机科学」tab — 同样结构
+├── opt/                  # 「优化决策」tab
+├── ds/                   # 「数据科学」tab
 ├── bigdata/              # 「大数据」tab
-├── mgmt/                 # 「管理学」tab
+├── econ/                 # 「经管」tab
 ├── assets/               # 图片、logo、PDF 附件
 ├── stylesheets/          # 站点级 CSS 覆盖
 └── javascripts/          # MathJax 配置等
 ```
 
-**核心约定**：一级 tab 对应学科板块（数学 / 计算机 / 大数据 / 管理学），不按学期分。新增一门课时：在对应板块目录下建 `<course-slug>/`，再到 `mkdocs.yml` 的 `nav:` 对应板块下追加该课程即可。
+**核心约定**：一级 tab 对应学科板块（数学 / 计算机科学 / 优化决策 / 数据科学 / 大数据 / 经管），不按学期分。新增一门课时：在对应板块目录下建 `<course-slug>/`，再到 `mkdocs.yml` 的 `nav:` 对应板块下追加该课程即可。具体板块边界规则见 [课程总览](courses.md) 和 [贡献指南](contribution.md)。
 
 ## 许可
 

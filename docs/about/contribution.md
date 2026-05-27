@@ -52,9 +52,22 @@ uv run mkdocs build --strict
 
 ## 加新课程
 
-1. 判断课程归属的学科板块：`math/` / `cs/` / `bigdata/` / `mgmt/`。归属不清就近原则，后续可迁。
+1. **判断课程归属的学科板块**：`math/` / `cs/` / `opt/` / `ds/` / `bigdata/` / `econ/`。归属不清时按"边界判定原则"（见下）就近选一边，后续可迁。
 2. 在 `docs/<板块>/<course-slug>/` 下创建 `index.md`（课程总览）和章节文件 `ch01.md…chN.md`。
 3. 在 `mkdocs.yml` 的 `nav:` 对应板块下追加该课程子树。
-4. 同步更新 `docs/about/courses.md` 的"当前进度"和对应 `docs/<板块>/index.md` 的"已上线"表格。
-5. 本地 `uv run mkdocs build --strict` 验证 nav 配置正确。
-6. 提交并 push，CI 会自动重新部署站点。
+4. 同步更新 `docs/about/courses.md` 的"当前上线进度"和对应 `docs/<板块>/index.md` 的状态列。
+5. 本地 `uv run mkdocs build --strict` 验证 nav 配置正确（注意需要设 `MKDOCS_GIT_COMMITTERS_APIKEY` 或不开 `--strict`）。
+6. 提交并 push，去 GitHub Actions 手动触发 Deploy Wiki workflow（本仓库目前是手动部署）。
+
+### 边界判定原则（课程归哪个板块）
+
+跨板块嫌疑较大时按"核心目标"判定：
+
+| 课程核心目标 | 归 |
+|------------|-----|
+| 找最优解 / 决策 / 均衡 | 优化决策 |
+| 从数据归纳模型 / 洞察 | 数据科学 |
+| 基础设施 / 平台 / 治理 | 大数据 |
+| 解释经济 / 商业现象 | 经管 |
+| 数学本身（不应用） | 数学 |
+| 通用 CS 基本功 | 计算机科学 |
