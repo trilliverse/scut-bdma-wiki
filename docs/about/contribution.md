@@ -1,0 +1,49 @@
+# 贡献指南
+
+> 这是个人 wiki，主要由 [@trilliverse](https://github.com/trilliverse) 维护。但如果你发现错误、有补充材料或建议，欢迎贡献。
+
+## 报告问题
+
+发现错误（公式错、概念不准、链接失效、错别字均算）的最简单方式：
+
+1. 打开对应页面，点页面右上角 ✏️ 图标直接在 GitHub 上编辑并发 PR；或
+2. 在 [GitHub Issues](https://github.com/trilliverse/scut-bdma-wiki/issues) 描述问题。
+
+## 本地开发
+
+```bash
+# 一次性：装 uv（若未安装）
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# 同步依赖（生成 .venv，按 uv.lock 还原版本）
+uv sync
+
+# 启动本地预览（默认 http://localhost:9876/scut-bdma-wiki/，文件变化自动刷新）
+./run.sh
+# 或自定义端口：./run.sh 9999
+# 或：uv run mkdocs serve -a 0.0.0.0:9876
+
+# 严格构建（任何 nav 引用了不存在的文件 / 链接失效都会失败）
+uv run mkdocs build --strict
+```
+
+!!! tip "关于启动时的 MkDocs 2.0 横幅"
+    mkdocs-material 9.6+ 会在启动时打印一段红色的 MkDocs 2.0 社区议题广告。`run.sh` 和 CI 都已通过 `NO_MKDOCS_2_WARNING=true` 关闭它。如果直接运行 `uv run mkdocs build --strict` 看到横幅，无视即可，或在当前 shell 执行 `export NO_MKDOCS_2_WARNING=true`。
+
+## 写作约定
+
+- **每门课一个目录**，目录名用小写 + 短横线（如 `game-theory`、`data-mining`）。
+- **每个章节一个 Markdown 文件**，文件名 `ch01.md`、`ch02.md`…；章节内 H1 标题用 `# 第 N 章 · 标题`。
+- **公式**：行内 `$x$`，展示式 `$$ \sum_{i=1}^n x_i $$`，使用 MathJax 3 默认语法。
+- **代码块**指定语言，例如 ```` ```python ````，以便高亮。
+- **引用与外链**用相对路径，避免硬编码站点 URL。
+- **图片**放在 `docs/assets/<course>/` 下，引用时用相对路径。
+
+## 加新课程
+
+1. 判断课程归属的学科板块：`math/` / `cs/` / `bigdata/` / `mgmt/`。归属不清就近原则，后续可迁。
+2. 在 `docs/<板块>/<course-slug>/` 下创建 `index.md`（课程总览）和章节文件 `ch01.md…chN.md`。
+3. 在 `mkdocs.yml` 的 `nav:` 对应板块下追加该课程子树。
+4. 同步更新 `docs/about/courses.md` 的"当前进度"和对应 `docs/<板块>/index.md` 的"已上线"表格。
+5. 本地 `uv run mkdocs build --strict` 验证 nav 配置正确。
+6. 提交并 push，CI 会自动重新部署站点。

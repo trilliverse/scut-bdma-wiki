@@ -1,0 +1,10 @@
+/* OI-wiki 风格的代码块底色微调 */
+.md-typeset code {
+  background: #f4f4f0;
+}
+
+/* 章节标题加分隔线（OI-wiki 也用类似手法） */
+.md-typeset h2 {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  padding-bottom: 0.3em;
+}

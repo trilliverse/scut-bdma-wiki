@@ -1,0 +1,106 @@
+# Project information
+site_name: SCUT BDMA Wiki
+site_description: 华南理工大学 · 大数据管理与应用专业课程复习资料
+site_author: trilliverse
+site_url: https://trilliverse.github.io/scut-bdma-wiki/
+
+# Repository
+repo_name: trilliverse/scut-bdma-wiki
+repo_url: https://github.com/trilliverse/scut-bdma-wiki
+edit_uri: edit/main/docs/
+
+# Copyright
+copyright: Copyright &copy; 2026 trilliverse. All rights reserved.
+
+# Theme configuration (OI-wiki 风格的 palette)
+theme:
+  name: material
+  custom_dir: overrides
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.tracking
+    - navigation.instant
+    - navigation.top
+    - toc.follow
+    - content.code.copy
+    - content.action.edit
+    - search.suggest
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: red
+      toggle:
+        icon: material/weather-night
+        name: 切换到暗色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到亮色模式
+  font:
+    text: Fira Sans
+    code: Fira Mono
+  # logo / favicon 文件占位时先注释，避免 --strict 构建失败
+  # logo: assets/logo.svg
+  # favicon: assets/favicon.ico
+
+# Markdown 扩展
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      linenums: true
+  - pymdownx.superfences
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+# 站点级 CSS / JS
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax-config.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# 插件
+plugins:
+  - search
+  - git-revision-date-localized:
+      type: datetime
+      timezone: Asia/Shanghai
+      enable_creation_date: true
+      fallback_to_build_date: true
+      strict: false   # 文件初次创建尚未 commit 时只 warn 不报错；不阻塞 --strict 构建
+
+# 导航
+nav:
+  - 简介:
+      - 首页: index.md
+      - 关于本项目: about/about.md
+      - 课程总览: about/courses.md
+      - 贡献指南: about/contribution.md
+  - 数学:
+      - 板块总览: math/index.md
+  - 计算机:
+      - 板块总览: cs/index.md
+  - 大数据:
+      - 板块总览: bigdata/index.md
+  - 管理学:
+      - 板块总览: mgmt/index.md
