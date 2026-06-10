@@ -127,6 +127,13 @@ nav:
       - 最优化理论与应用: opt/optimization.md
       - 数学建模与优化: opt/mathematical-modeling.md
       - 博弈论基础: opt/game-theory.md
+  - 最优化:
+      - 课程总览: optimization/index.md
+      - 数学预备知识: optimization/math-preliminaries.md
+      - 无约束优化的最优性条件: optimization/optimality-conditions.md
+      - 一维搜索方法: optimization/line-search.md
+      - 梯度方法: optimization/gradient-methods.md
+      - 牛顿法: optimization/newton-method.md
   - 数据科学:
       - 板块总览: ds/index.md
       - 数据挖掘: ds/data-mining.md
