@@ -8,10 +8,10 @@
 
 | 课程 | 状态 | 备注 |
 |------|------|------|
-| 运筹学 | 计划纳入 | 经典 LP / IP / 网络流 / 排队论 |
+| [运筹学](operations-research/index.md) | 整理中（线性规划与单纯形法已上线） | 经典 LP / IP / 网络流 / 排队论 |
 | [最优化理论与应用](../optimization/index.md) | 已上线（独立为顶部「最优化」Tab） | 最优性条件、一维搜索、梯度法、牛顿法 |
 | 数学建模与优化 | 计划纳入 | 建模工程：从现实问题到可求解模型 |
-| 博弈论基础 | 计划纳入 | 已有原始笔记 10 章在 `~/workspace/game-theory/notes/`，迁入时为第一门上线课程 |
+| 博弈论基础 | 计划纳入 | 已有原始笔记 10 章在 `~/workspace/game-theory/notes/`，待迁入 |
 
 ## 板块边界判定原则
 
@@ -25,7 +25,7 @@
 
 ```
 docs/opt/
-└── <course-slug>/        例如 game-theory/、optimization/
-    ├── index.md
-    └── ch01.md ... chN.md
+└── <course-slug>/        例如 game-theory/、operations-research/
+    ├── index.md          课程总览
+    └── <topic-slug>.md   主题页（用主题名命名，不用"第 X 章"编号）
 ```

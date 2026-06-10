@@ -19,7 +19,6 @@ theme:
   language: zh
   features:
     - navigation.tabs
-    - navigation.sections
     - navigation.tracking
     - navigation.instant
     - navigation.top
@@ -100,7 +99,7 @@ plugins:
 
 # 导航
 # 每门课在板块下指向自己的占位 .md（"# 课程名 / 计划纳入"）
-# 实际开写时把对应 .md 替换为完整内容，或转为 <slug>/index.md + ch01.md... 章节结构
+# 实际开写时把对应 .md 替换为完整内容，或转为 <course-slug>/index.md + 主题页（topic-slug.md）结构
 nav:
   - 简介:
       - 首页: index.md
@@ -123,7 +122,18 @@ nav:
       - 计算机网络: cs/computer-network.md
   - 优化决策:
       - 板块总览: opt/index.md
-      - 运筹学: opt/operations-research.md
+      - 运筹学:
+          - 课程总览: opt/operations-research/index.md
+          - 线性规划与单纯形法: opt/operations-research/linear-programming.md
+          - 对偶理论与灵敏度分析: opt/operations-research/duality-sensitivity.md
+          - 运输问题: opt/operations-research/transportation.md
+          - 整数规划: opt/operations-research/integer-programming.md
+          - 目标规划: opt/operations-research/goal-programming.md
+          - 动态规划: opt/operations-research/dynamic-programming.md
+          - 图与网络分析: opt/operations-research/graph-network.md
+          - 排队论: opt/operations-research/queueing-theory.md
+          - 存储论: opt/operations-research/inventory-theory.md
+          - 决策分析: opt/operations-research/decision-analysis.md
       - 最优化理论与应用: opt/optimization.md
       - 数学建模与优化: opt/mathematical-modeling.md
       - 博弈论基础: opt/game-theory.md
