@@ -144,6 +144,21 @@ nav:
       - 一维搜索方法: optimization/line-search.md
       - 梯度方法: optimization/gradient-methods.md
       - 牛顿法: optimization/newton-method.md
+  - 计量经济学:
+      - 课程总览: econometrics/index.md
+      - 计量经济学的性质与经济数据: econometrics/nature-and-data.md
+      - 简单回归模型: econometrics/simple-regression.md
+      - 多元回归分析：估计: econometrics/multiple-regression-estimation.md
+      - 多元回归分析：推断: econometrics/multiple-regression-inference.md
+      - OLS 的渐近性质: econometrics/asymptotics.md
+      - 多元回归：深入专题: econometrics/further-topics.md
+      - 含定性信息的回归: econometrics/qualitative.md
+      - 异方差性: econometrics/heteroskedasticity.md
+      - 模型设定与数据问题: econometrics/specification.md
+      - 时间序列数据回归: econometrics/time-series.md
+      - 时间序列的平稳性与渐近性: econometrics/ts-asymptotics.md
+      - 序列相关与异方差: econometrics/serial-correlation.md
+      - Stata 常用命令速查: econometrics/stata-reference.md
   - 数据科学:
       - 板块总览: ds/index.md
       - 数据挖掘: ds/data-mining.md
